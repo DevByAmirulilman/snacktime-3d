@@ -1,0 +1,77 @@
+/*
+VOICE: cheerful product showroom, the same friendly voice as the SnackTime screen.
+IDEA: a sunny display stage, like the sky-and-grass world in the machine's own UI.
+PICTURE: the live 3D machine fills a full-width stage; "Lights off" turns it into a night showcase.
+COLOUR and TYPE: sky blue stage, wood-sign yellow, chocolate-brown ink, teal and checkout-orange accents; Fredoka + Nunito.
+LAYOUT: brand bar, full-bleed stage with view dock, then figures and two calm columns.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1424);--ink:light-dark(#3a1c0c,#f6ead8);--soft:light-dark(#6b5446,#b9ab98);
+  --card:light-dark(#fff7e3,#15223a);--line:light-dark(#efe1c0,#24365a);
+  --sky1:light-dark(#3d9ee8,#1b4f8a);--sky2:light-dark(#d9effd,#0f2340);
+  --teal:#13897a;--orange:#e8742a;--wood:#f6c85c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+h1,h2,.brand{font-family:Fredoka,Nunito,system-ui,sans-serif}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px;background:var(--wood)}
+.brand{font-weight:700;font-size:28px;line-height:1;letter-spacing:.5px}
+.brand .snack{color:#3a1c0c}.brand .time{color:var(--teal)}
+.tag{font-weight:700;color:#5b3a20;font-size:14px}
+
+.stage{position:relative;height:min(80vh,780px);min-height:480px;
+  background:#d6d6d2;transition:background .6s}
+.stage.night{background:#05070c}
+.stage.night .intro{color:#f6ead8;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.stage canvas{touch-action:none}
+.intro{position:absolute;z-index:2;left:max(5vw,16px);top:22px;max-width:420px;pointer-events:none;color:#3a1c0c;text-shadow:0 1px 10px rgba(255,255,255,.6)}
+.intro h1{margin:0;font-size:clamp(30px,4.4vw,50px);line-height:1.05;text-wrap:balance}
+.intro p{margin:8px 0 0;font-weight:600}
+
+.dock{position:absolute;z-index:2;left:0;right:0;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;padding-inline:max(5vw,16px);pointer-events:none}
+.views,.toggles{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.dock button{font:600 15px Fredoka,Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(58,28,12,.15);
+  background:rgba(255,255,255,.92);color:#3a1c0c;cursor:pointer;box-shadow:0 3px 0 rgba(58,28,12,.18);transition:transform .15s,background .15s}
+.dock button:hover{transform:translateY(-1px)}
+.dock button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.dock button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.loader{position:absolute;inset:0;display:grid;place-items:center;font:600 18px Fredoka,sans-serif;color:#fff;z-index:1}
+
+.specs{max-width:1240px;margin:0 auto}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.figs b{display:block;font:700 clamp(26px,3.4vw,38px)/1.05 Fredoka,sans-serif;color:var(--teal);white-space:nowrap}
+.figs small{font-size:16px;color:var(--soft)}
+.figs span{color:var(--soft);font-weight:600;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+h2{font-size:26px;line-height:1.1;margin:0 0 12px}
+.shelves{list-style:none;margin:0;padding:0}
+.shelves li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-weight:600}
+.shelves .n{flex:none;width:64px;font:600 13px Fredoka,sans-serif;color:#fff;background:var(--teal);border-radius:8px;text-align:center;padding:3px 0}
+.parts{margin:0;padding-left:18px}.parts li{margin-bottom:10px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.foot{text-align:center;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{height:78vh}.dock{bottom:10px;gap:8px}.views{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.views button{flex:none}.dock button{padding:0 14px;font-size:14px}.intro{top:14px}.intro h1{font-size:28px}.intro p{display:none}}
+@media(prefers-reduced-motion:reduce){.dock button,.stage{transition:none}}
+
+/* ---- showcase film (?film): sizes in vw so captions look the same at any render size ---- */
+.film body{overflow:hidden}
+.film .top,.film .specs,.film .foot,.film .dock,.film .intro,.film .loader{display:none}
+.film .stage{position:fixed;inset:0;height:100vh;min-height:0}
+.film-layer{position:absolute;inset:0;pointer-events:none;z-index:5;font-family:Fredoka,Nunito,sans-serif}
+#film-taps .tap{position:absolute;border-radius:50%;border:.22vw solid #fff;background:rgba(232,116,42,.35);box-shadow:0 0 1vw rgba(232,116,42,.8)}
+.film-caption{position:absolute;left:4.5vw;bottom:7vh;max-width:46vw;background:rgba(255,250,240,.94);border-radius:1.3vw;padding:1.2vw 1.8vw 1.35vw;box-shadow:0 .7vw 2vw rgba(20,12,6,.28)}
+.film-caption.at-top{bottom:auto;top:7vh}
+.film-chip{display:inline-block;background:#e8742a;color:#fff;font-weight:600;font-size:1.1vw;border-radius:999px;padding:.2vw .85vw;margin-bottom:.55vw}
+.film-title{font-weight:700;font-size:3.1vw;line-height:1.05;color:#2a1606}
+.film-sub{font-weight:500;font-size:1.6vw;line-height:1.25;color:#5b4636;margin-top:.4vw}
+.film-outro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(5,8,16,.55),rgba(5,8,16,.88))}
+.film-brand{font-weight:700;font-size:7.6vw;line-height:1}
+.film-brand .snack{color:#f6c85c}.film-brand .time{color:#2fd1b8}
+.film-x{font-weight:600;font-size:3.1vw;color:#f2b50f;margin-top:.5vw}
+.film-tag{font-weight:500;font-size:1.9vw;color:#f3efe6;margin-top:1.1vw}
+.film-black{position:absolute;inset:0;background:#000}
