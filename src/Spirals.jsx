@@ -72,7 +72,7 @@ export default function Spirals({ shelf }) {
       cz,
       coils: xs.map((x, j) => ({ p: [x, cz, 0], j })).filter((c) => c.j !== vendCol),
       motors: xs.map((x) => ({ p: P(x, Y1 + 0.03, cz), s: [0.05, 0.05, 0.03] })),
-      tags: xs.map((x, j) => ({ code: slotCode(shelf, j), p: P(x, -0.4415, shelfZ(shelf) + 0.015) })),
+      tags: xs.map((x, j) => ({ code: slotCode(shelf, j), p: P(x, -0.4445, shelfZ(shelf) + 0.015) })),
     }
   }, [shelf, vendCol])
   return (

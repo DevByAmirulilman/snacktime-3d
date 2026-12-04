@@ -21,7 +21,7 @@ h1,h2,.brand{font-family:Fredoka,Nunito,system-ui,sans-serif}
 .brand .snack{color:#3a1c0c}.brand .time{color:var(--teal)}
 .tag{font-weight:700;color:#5b3a20;font-size:14px}
 
-.stage{position:relative;height:min(80vh,780px);min-height:480px;
+.stage{position:relative;height:min(80vh,780px);height:min(80svh,780px);min-height:480px;
   background:#d6d6d2;transition:background .6s}
 .stage.night{background:#05070c}
 .stage.night .intro{color:#f6ead8;text-shadow:0 1px 10px rgba(0,0,0,.6)}
@@ -55,7 +55,7 @@ h2{font-size:26px;line-height:1.1;margin:0 0 12px}
 .foot{text-align:center;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
 
 @media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stage{height:78vh}.dock{bottom:10px;gap:8px}.views{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.views button{flex:none}.dock button{padding:0 14px;font-size:14px}.intro{top:14px}.intro h1{font-size:28px}.intro p{display:none}}
+@media(max-width:600px){.stage{height:78vh;height:78svh}.dock{bottom:10px;gap:8px}.views{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.views button{flex:none}.dock button{padding:0 14px;font-size:14px}.intro{top:14px}.intro h1{font-size:28px}.intro p{display:none}}
 @media(prefers-reduced-motion:reduce){.dock button,.stage{transition:none}}
 
 /* ---- showcase film (?film): sizes in vw so captions look the same at any render size ---- */

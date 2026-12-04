@@ -12,6 +12,8 @@ import { FilmDriver, FilmOverlay } from './Film.jsx'
 // ?film: full-window, script-driven showcase (see Film.jsx)
 const FILM = location.search.includes('film')
 if (FILM) document.documentElement.classList.add('film')
+// phones and tablets: skip the effects that shimmer or flicker on mobile graphics chips
+const MOBILE = typeof matchMedia !== 'undefined' && (matchMedia('(pointer: coarse)').matches || innerWidth < 800)
 
 // Camera positions match the Blender camera (three.js coordinates, metres)
 const VIEWS = [
@@ -120,13 +122,13 @@ export default function App() {
           <p>Tap the touchscreen to buy a snack. Drag to turn, scroll or pinch to zoom.</p>
         </div>
 
-        <Canvas shadows dpr={FILM ? 1 : [1, 2]} frameloop={FILM ? 'never' : 'always'} camera={{ fov: 34, position: VIEWS[0].pos, near: 0.05, far: 40 }}
+        <Canvas shadows dpr={FILM ? 1 : MOBILE ? [1, 1.5] : [1, 2]} frameloop={FILM ? 'never' : 'always'} camera={{ fov: 34, position: VIEWS[0].pos, near: 0.05, far: 40 }}
           gl={{ antialias: false, toneMapping: THREE.AgXToneMapping, toneMappingExposure: 1.05 }}>
-          {!FILM && <SoftShadows size={18} samples={12} focus={0.6} />}
+          {!FILM && !MOBILE && <SoftShadows size={18} samples={12} focus={0.6} />}
           <Mood night={night} />
           <hemisphereLight args={['#ffffff', '#8a8a86', night ? 0.02 : 0.35]} />
           <directionalLight position={[-2.5, 4.5, 3.2]} intensity={night ? 0.05 : 2.4} castShadow
-            shadow-mapSize={[2048, 2048]} shadow-bias={-0.0003} shadow-normalBias={0.02}
+            shadow-mapSize={MOBILE ? [1024, 1024] : [2048, 2048]} shadow-bias={-0.0003} shadow-normalBias={0.02}
             shadow-camera-left={-2.5} shadow-camera-right={2.5} shadow-camera-top={3} shadow-camera-bottom={-1}
             color="#fff7ee" />
           <directionalLight position={[3, 2, 2.5]} intensity={night ? 0.02 : 0.6} color="#f4f7ff" />
@@ -152,8 +154,8 @@ export default function App() {
             onStart={() => setAuto(false)} />
           <Swing controls={controls} on={auto} />
           {FILM && <FilmDriver api={filmApi} />}
-          <EffectComposer multisampling={4} disableNormalPass>
-            <N8AO aoRadius={0.35} intensity={2.2} distanceFalloff={0.6} halfRes={FILM} quality={FILM ? 'medium' : 'high'} />
+          <EffectComposer multisampling={MOBILE ? 0 : 4} disableNormalPass>
+            {!MOBILE ? <N8AO aoRadius={0.35} intensity={2.2} distanceFalloff={0.6} halfRes={FILM} quality={FILM ? 'medium' : 'high'} /> : <></>}
             <Bloom mipmapBlur luminanceThreshold={1.05} intensity={night ? 0.8 : 0.4} radius={0.6} />
           </EffectComposer>
         </Canvas>

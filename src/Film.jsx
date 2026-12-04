@@ -61,7 +61,7 @@ const windowed = (t, t0, t1, f = 0.45) => Math.min(ease((t - t0) / f), ease((t1 
 
 // a point on the touchscreen (uv) in world space
 const screenPoint = ([u, v]) => new THREE.Vector3(...P(
-  SCREEN.x0 + u * (SCREEN.x1 - SCREEN.x0), -0.45 - 0.0452, SCREEN.z0 + v * (SCREEN.z1 - SCREEN.z0)))
+  SCREEN.x0 + u * (SCREEN.x1 - SCREEN.x0), -0.45 - 0.0465, SCREEN.z0 + v * (SCREEN.z1 - SCREEN.z0)))
 
 export function FilmDriver({ api }) {
   const advance = useThree((s) => s.advance)

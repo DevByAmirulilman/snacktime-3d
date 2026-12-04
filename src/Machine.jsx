@@ -100,7 +100,7 @@ function Screen() {
   return (
     <group>
       <Box mn={[SCREEN.x0, yf - 0.045, SCREEN.z0]} mx={[SCREEN.x1, yf - 0.04, SCREEN.z1]} mat={M.dark} />
-      <mesh position={P((SCREEN.x0 + SCREEN.x1) / 2, yf - 0.0452, (SCREEN.z0 + SCREEN.z1) / 2)} material={mat}
+      <mesh position={P((SCREEN.x0 + SCREEN.x1) / 2, yf - 0.0465, (SCREEN.z0 + SCREEN.z1) / 2)} material={mat}
         onClick={(e) => { if (e.delta > 6) return; e.stopPropagation(); find(e.uv)?.run() }}
         onPointerMove={(e) => pointer(!!find(e.uv))} onPointerOut={() => pointer(false)}>
         <planeGeometry args={[w, h]} />
@@ -235,7 +235,7 @@ export default function Machine({ night, open = false }) {
         return (
           <group key={i} ref={(g) => (trays.current[i] = g)}>
             <Box mn={[-0.65, -0.44, z - 0.006]} mx={[0.21, 0.22, z + 0.006]} mat={M.inner} />
-            <Box mn={[-0.65, -0.44, z + 0.005]} mx={[0.21, -0.43, z + 0.025]} mat={M.inner} />
+            <Box mn={[-0.65, -0.4425, z + 0.005]} mx={[0.21, -0.43, z + 0.025]} mat={M.inner} />
             <Snacks shelf={i} />
             <Spirals shelf={i} />
           </group>
